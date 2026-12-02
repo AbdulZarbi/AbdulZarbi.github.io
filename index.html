@@ -15,7 +15,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Abdul Zarbi | Senior Data Analyst</title>
-    <meta name="description" content="Abdul Zarbi is a Senior Data Analyst in Austin, Texas, building Tableau and Power BI dashboards and analysis with SQL, SAS and R for healthcare and the public sector.">
+    <meta name="description" content="Abdul Zarbi is a Senior Data Analyst in Austin, Texas. He builds Tableau and Power BI dashboards and analyzes healthcare and public-sector data with SQL, SAS and R.">
     <link rel="canonical" href="https://abdulzarbi.com/">
     <link rel="icon" type="image/png" href="images/favicon.png">
     <!-- Open Graph: the title, text and photo LinkedIn and others show when the link is shared -->
@@ -444,6 +444,11 @@
             content: ' →';
         }
 
+        /* Two links on one card (e.g. map + code): keep a gap between them */
+        .portfolio-content .portfolio-link + .portfolio-link {
+            margin-left: 1.25rem;
+        }
+
         .portfolio-status {
             display: inline-block;
             margin-left: 0.5rem;
@@ -816,12 +821,12 @@
             <li><a href="#contact" class="nav-link">Contact</a></li>
         </ul>
         <div class="social-icons">
-            <a href="https://github.com/AbdulZarbi" target="_blank" class="social-icon github" title="GitHub">
+            <a href="https://github.com/AbdulZarbi" target="_blank" class="social-icon github" title="GitHub" aria-label="GitHub">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
                 </svg>
             </a>
-            <a href="https://public.tableau.com/app/profile/abdul.zarbi/vizzes" target="_blank" class="social-icon tableau" title="Tableau">
+            <a href="https://public.tableau.com/app/profile/abdul.zarbi/vizzes" target="_blank" class="social-icon tableau" title="Tableau Public" aria-label="Tableau Public">
                 <svg width="20" height="20" viewBox="0 0 150 150" fill="currentColor">
                     <rect x="67" y="12" width="16" height="46" fill="#E8762D"/>
                     <rect x="50" y="29" width="50" height="12" fill="#E8762D"/>
@@ -845,17 +850,17 @@
                     <rect x="67" y="70" width="16" height="8" fill="#C72037"/>
                 </svg>
             </a>
-            <a href="https://www.linkedin.com/in/abdulzarbi" target="_blank" class="social-icon linkedin" title="LinkedIn">
+            <a href="https://www.linkedin.com/in/abdulzarbi" target="_blank" class="social-icon linkedin" title="LinkedIn" aria-label="LinkedIn">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19a.66.66 0 000 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z"/>
                 </svg>
             </a>
-            <a href="https://medium.com/@abdulwasayzarbi" target="_blank" class="social-icon medium" title="Medium">
+            <a href="https://medium.com/@abdulwasayzarbi" target="_blank" class="social-icon medium" title="Medium" aria-label="Medium">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                      <path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/>
                 </svg>
             </a>
-            <a href="mailto:zarbi786@gmail.com" class="social-icon email" title="Email">
+            <a href="mailto:zarbi786@gmail.com" class="social-icon email" title="Email" aria-label="Email">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
                     <polyline points="22,6 12,13 2,6"/>
@@ -871,7 +876,7 @@
             <h1>Abdul Zarbi</h1>
             <div class="hero-subtitle">Senior Data Analyst · Healthcare &amp; Public Sector</div>
             <p class="hero-description">
-                I turn complex public-sector data into dashboards and analysis that people can act on.
+                I build dashboards and run statistical analysis on Texas health and public-sector data.
             </p>
             <p class="hero-tools">Tableau · Power BI · SQL · SAS · R</p>
             <a href="#portfolio" class="cta-button">View My Work</a>
@@ -886,10 +891,10 @@
                 <div class="skill-item fade-in">
                     <h3>Collect</h3>
                     <p>
-                        With a background in <strong>social research</strong> and <strong>market analysis</strong>,
-                        I design <strong>surveys</strong> and data collection that capture the right data the first time.
-                        I have collected and managed data with <strong>Kobo Toolbox, Open Data Kit, Survey Monkey,
-                        Advanced MD</strong> and <strong>Client Track</strong>.
+                        My background is in social research and market analysis. I design surveys and plan data
+                        collection, and I have collected and managed data in <strong>KoboToolbox</strong>,
+                        <strong>Open Data Kit</strong>, <strong>SurveyMonkey</strong>, <strong>AdvancedMD</strong>
+                        and <strong>ClientTrack</strong>.
                     </p>
                 </div>
 
@@ -897,8 +902,7 @@
                     <h3>Process</h3>
                     <p>
                         I clean, join and transform data with <strong>SQL (Oracle, MySQL)</strong>, <strong>SAS</strong>
-                        and <strong>R</strong>, and apply <strong>statistical analysis</strong> to find what matters.
-                        Data-quality checks are built into every step. I hold the
+                        and <strong>R</strong>, then analyze it with statistical methods. I hold the
                         <strong>Google Data Analytics Professional Certificate</strong>.
                     </p>
                 </div>
@@ -906,8 +910,8 @@
                 <div class="skill-item fade-in">
                     <h3>Visualize</h3>
                     <p>
-                        I design, build and maintain <strong>interactive dashboards</strong> in <strong>Tableau</strong>
-                        and <strong>Power BI</strong>, and support the people who use them every day. I hold the
+                        I build interactive dashboards in <strong>Tableau</strong> and <strong>Power BI</strong> and keep
+                        them working for the people who use them every day. I hold the
                         <strong>Tableau Business Intelligence Analyst Professional Certificate</strong>.
                     </p>
                 </div>
@@ -922,24 +926,19 @@
             <div class="about-content">
                 <div class="about-text fade-in">
                     <p>
-                        I'm Abdul, a <strong>Senior Data Analyst at the Texas Health and Human Services Commission</strong>
-                        in Austin. I design, build and maintain Tableau and Power BI dashboards, support the people who
-                        rely on them, and apply statistical analysis to public-sector data.
+                        I'm Abdul, a <strong>Senior Data Analyst at the Texas Health and Human Services Commission (HHSC)</strong>
+                        in Austin. I build and support Tableau and Power BI dashboards and run statistical analysis on
+                        public-sector data.
                     </p>
                     <p>
                         Before HHSC, I spent <strong>more than 10 years</strong> in research and data roles with nonprofit,
-                        international development and social services organizations, from USAID-funded programs in
-                        Afghanistan to services for survivors of torture in Austin. That work taught me to design data
-                        collection, protect data quality, and turn findings into reports that leaders and funders act on.
+                        international development and social services organizations, including USAID-funded programs in
+                        Afghanistan and services for survivors of torture in Austin. That work taught me how to design data
+                        collection and how to write reports that leaders and funders can use.
                     </p>
                     <p>
-                        Outside work, I build portfolio projects on <strong>Texas public issues</strong> (health, air
-                        quality and road safety) using public data, R, MySQL and Tableau Public. I speak
-                        English, Dari and Pashto.
-                    </p>
-                    <p>
-                        <strong>I'm always open to connecting</strong> with analysts, researchers and teams working with
-                        health and public-sector data.
+                        Outside work, I build projects on Texas public issues (health, air quality and road safety) with
+                        public data, R, MySQL and Tableau Public. I speak English, Dari and Pashto.
                     </p>
                 </div>
                 <div class="about-image fade-in">
@@ -959,28 +958,29 @@
                 <div class="portfolio-card fade-in">
                     <div class="portfolio-image" style="--photo: url('images/projects/texas-air-quality.jpg')" role="img" aria-label="Houston skyline dimmed by smog"></div>
                     <div class="portfolio-content">
-                        <span class="portfolio-tag">R · MySQL · Tableau Public</span><span class="portfolio-status">In progress</span>
+                        <span class="portfolio-tag">R · Tableau Public</span>
                         <h3 class="portfolio-title">Texas Air Quality 2025</h3>
                         <p class="portfolio-description">
-                            Which Texas counties exceeded PM2.5 and ozone standards most often in 2025, and how does
-                            that line up with asthma and COPD burden?
+                            Which Texas counties had the most days above AQI 100 for ozone and PM2.5 in 2025, and do
+                            those counties also have higher adult asthma or COPD rates?
                         </p>
                         <p class="portfolio-meta">Data: EPA AirData (daily monitor readings), CDC PLACES</p>
-                        <a href="https://github.com/AbdulZarbi/Texas-Air-Quality-2025" target="_blank" rel="noopener" class="portfolio-link">View on GitHub</a>
+                        <a href="https://public.tableau.com/app/profile/abdul.zarbi/viz/texas_air_quality_map_2025/Dashboard1" target="_blank" rel="noopener" class="portfolio-link" aria-label="Texas Air Quality map on Tableau Public">View the map</a>
+                        <a href="https://github.com/AbdulZarbi/Texas-Air-Quality-2025" target="_blank" rel="noopener" class="portfolio-link" aria-label="Texas Air Quality code on GitHub">View on GitHub</a>
                     </div>
                 </div>
 
                 <div class="portfolio-card fade-in">
                     <div class="portfolio-image" style="--photo: url('images/projects/austin-traffic.jpg')" role="img" aria-label="Highway traffic light trails at night"></div>
                     <div class="portfolio-content">
-                        <span class="portfolio-tag">R</span><span class="portfolio-status">In progress</span>
+                        <span class="portfolio-tag">R · MySQL</span><span class="portfolio-status">In progress</span>
                         <h3 class="portfolio-title">Austin Traffic Crash Analysis</h3>
                         <p class="portfolio-description">
-                            Exploring where and when traffic crashes happen in the City of Austin, using the city's
-                            open crash records.
+                            Where and when do crashes that kill or seriously injure people happen in Austin, and has
+                            that changed since the city adopted Vision Zero in 2016?
                         </p>
                         <p class="portfolio-meta">Data: City of Austin Open Data Portal</p>
-                        <a href="https://github.com/AbdulZarbi/Austin-Traffic-Crash" target="_blank" rel="noopener" class="portfolio-link">View on GitHub</a>
+                        <a href="https://github.com/AbdulZarbi/Austin-Traffic-Crash" target="_blank" rel="noopener" class="portfolio-link" aria-label="Austin Traffic Crash code on GitHub">View on GitHub</a>
                     </div>
                 </div>
 
@@ -1007,8 +1007,8 @@
                     <svg class="expertise-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
                     <h3>Statistical Analysis</h3>
                     <p>
-                        Descriptive and inferential statistics, hypothesis testing and regression in R, SAS, SQL
-                        and Excel, with assumptions and limitations stated plainly.
+                        Descriptive and inferential statistics, including hypothesis testing and regression, in R,
+                        SAS, SQL and Excel, with assumptions and limitations stated plainly.
                     </p>
                 </div>
 
@@ -1016,8 +1016,8 @@
                     <svg class="expertise-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
                     <h3>Dashboard Development &amp; Support</h3>
                     <p>
-                        Designing, building and maintaining Tableau and Power BI dashboards from requirements to
-                        release, and supporting the people who use them.
+                        Tableau and Power BI dashboards from requirements to release, and support for users after
+                        launch.
                     </p>
                 </div>
 
@@ -1025,8 +1025,8 @@
                     <svg class="expertise-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
                     <h3>Data Preparation &amp; Quality</h3>
                     <p>
-                        Cleaning, joining and validating data with SQL (Oracle, MySQL), SAS and R, with
-                        data-quality checks built into every step.
+                        Data cleaning, joins and validation in SQL (Oracle, MySQL), SAS and R, including checks for
+                        duplicates, missing values and out-of-range codes before any analysis.
                     </p>
                 </div>
 
@@ -1034,8 +1034,9 @@
                     <svg class="expertise-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3M9 11h6M9 15h4"/></svg>
                     <h3>Survey Design &amp; Program Evaluation</h3>
                     <p>
-                        Survey instruments, sampling and baseline, midline and endline evaluations to USAID
-                        data-quality standards, using Kobo Toolbox, Open Data Kit and Survey Monkey.
+                        Survey instruments, sampling, and baseline, midline and endline evaluations in KoboToolbox,
+                        Open Data Kit and SurveyMonkey. Some evaluations were for USAID-funded programs held to USAID
+                        data-quality standards.
                     </p>
                 </div>
 
@@ -1043,8 +1044,8 @@
                     <svg class="expertise-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-5-5"/></svg>
                     <h3>Research &amp; Market Analysis</h3>
                     <p>
-                        Market analysis, competitive research and consumer insight studies that end in clear,
-                        evidence-based recommendations.
+                        Competitive research and consumer insight studies for international development programs
+                        and NGOs, with recommendations based on what the data showed.
                     </p>
                 </div>
 
@@ -1052,8 +1053,8 @@
                     <svg class="expertise-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6M16 4.5a3.5 3.5 0 0 1 0 7M22 20c0-3-2-5.2-5-5.8"/></svg>
                     <h3>Stakeholder Engagement</h3>
                     <p>
-                        Working with government agencies, NGOs, international organizations and community partners,
-                        and translating technical findings for non-technical audiences.
+                        Work with government agencies, NGOs, international organizations and community partners,
+                        including plain-language explanations of technical findings.
                     </p>
                 </div>
             </div>
@@ -1065,10 +1066,10 @@
         <div class="section-container location-grid">
             <div class="location-text fade-in">
                 <h2>Based in Austin, Texas</h2>
-                <p>Working with Texas public data, and always open to connecting with analysts, researchers and public-sector teams.</p>
+                <p>My day job and my own projects both use Texas data.</p>
             </div>
             <div class="map-container fade-in">
-                <div id="location-map" role="img" aria-label="Decorative map of the Americas with a dot on Austin, Texas"></div>
+                <div id="location-map" role="img" aria-label="Map of the Americas with a dot marking Austin, Texas"></div>
             </div>
         </div>
     </section>
@@ -1078,11 +1079,11 @@
         <div class="section-container">
             <h2>Let's Connect</h2>
             <p class="contact-description">
-                I'm always open to connecting with analysts, researchers and teams working with health and
-                public-sector data. Email or LinkedIn is the best way to reach me.
+                I'm glad to hear from analysts, researchers, recruiters and teams working with health and public-sector data.
+                Email or LinkedIn is the best way to reach me.
             </p>
             <div class="contact-links">
-                <a href="mailto:zarbi786@gmail.com" class="contact-link">Email Me</a>
+                <a href="mailto:zarbi786@gmail.com" class="contact-link">Email</a>
                 <a href="https://www.linkedin.com/in/abdulzarbi" target="_blank" rel="noopener" class="contact-link">LinkedIn</a>
                 <a href="https://github.com/AbdulZarbi" target="_blank" rel="noopener" class="contact-link">GitHub</a>
                 <a href="https://public.tableau.com/app/profile/abdul.zarbi/vizzes" target="_blank" rel="noopener" class="contact-link">Tableau Public</a>

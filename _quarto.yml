@@ -10,7 +10,7 @@ project:
 
 website:
   title: "Abdul Zarbi"
-  description: "Senior Data Analyst in healthcare and the public sector, Austin, Texas"
+  description: "Senior Data Analyst in Austin, Texas, working with healthcare and public-sector data"
   site-url: https://abdulzarbi.com
   favicon: images/favicon.png
   open-graph: true
@@ -37,7 +37,7 @@ website:
       - icon: medium
         href: https://medium.com/@abdulwasayzarbi
         aria-label: Medium
-      - text: "Tableau"
+      - text: "Tableau Public"
         href: https://public.tableau.com/app/profile/abdul.zarbi/vizzes
 
   page-footer:
