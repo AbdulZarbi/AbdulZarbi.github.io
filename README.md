@@ -38,7 +38,7 @@ All card photos are free to use with no attribution required (CC0 or public doma
 | `images/expertise/research.jpg` | "Magnifying glass newspaper", rawpixel | CC0 |
 | `images/expertise/stakeholders.jpg` | "Business People", Direct Media, StockSnap | CC0 |
 
-Map: © OpenStreetMap contributors (shown on the map).
+Map: Esri "World Light Gray Base" tiles (Esri, DeLorme, NAVTEQ), credited on the map; tinted blue with CSS.
 
 **Preview locally:** in the RStudio Terminal run `quarto preview`, or just open `index.html` in a browser.
 

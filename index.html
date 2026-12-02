@@ -558,13 +558,73 @@
             width: 100%;
             height: 100%;
             z-index: 1;
-            background: #EEF1F5;
+            background: var(--pale-blue);
+            cursor: default;  /* decorative: nothing to click or drag */
         }
 
-        /* Mute the colorful street map to soft gray so only the blue Austin marker stands out.
-           The filter applies to the map tiles only, not the marker or popup. */
-        #location-map .leaflet-tile-pane {
-            filter: grayscale(1) brightness(1.15) contrast(0.8);
+        /* Make the map blue in two steps.
+           1) The basemap's water (82% light) and land (92% light) are nearly the same gray:
+              brightness + contrast spread them to about 78% and 98%, so the continents stand out.
+              The filter goes on each tile, not the whole tile layer: on a layer, the scaled-down
+              tile edges turned into thin white lines on phones. */
+        #location-map .leaflet-tile {
+            filter: grayscale(1) brightness(0.74) contrast(2.6);
+        }
+
+        /* 2) A royal-blue layer with mix-blend-mode "color" keeps each spot's lightness
+              but swaps its color for blue: water turns soft blue, land stays near white. */
+        .map-container::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            background: var(--primary-blue);
+            mix-blend-mode: color;
+            opacity: 0.8;
+        }
+
+        /* Soft white fade around the edges, so the map blends into the page */
+        .map-container::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            border-radius: 12px;
+            box-shadow: inset 0 0 40px 10px rgba(255, 255, 255, 0.85);
+        }
+
+        /* Keep the map credit small and quiet */
+        #location-map .leaflet-control-attribution {
+            font-size: 10px;
+            background: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Austin: a royal-blue dot with two rings rippling outward */
+        .map-pin { position: relative; }
+        .map-pin .dot,
+        .map-pin .ring {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+        }
+        .map-pin .dot {
+            background: var(--primary-blue);
+            border: 3px solid white;
+            box-shadow: 0 2px 8px rgba(30, 58, 95, 0.35);
+        }
+        .map-pin .ring {
+            background: rgba(65, 105, 225, 0.35);
+            animation: map-ripple 2.4s ease-out infinite;
+        }
+        .map-pin .ring.delay { animation-delay: 1.2s; }
+        @keyframes map-ripple {
+            from { transform: scale(1); opacity: 0.9; }
+            to { transform: scale(4); opacity: 0; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .map-pin .ring { animation: none; opacity: 0; }
         }
 
         /* Contact Section */
@@ -1008,7 +1068,7 @@
                 <p>Working with Texas public data, and always open to connecting with analysts, researchers and public-sector teams.</p>
             </div>
             <div class="map-container fade-in">
-                <div id="location-map" role="img" aria-label="Map of the Americas with a marker on Austin, Texas"></div>
+                <div id="location-map" role="img" aria-label="Decorative map of the Americas with a dot on Austin, Texas"></div>
             </div>
         </div>
     </section>
@@ -1104,23 +1164,70 @@
             });
         });
 
-        // Animated Network Graph with 100 AI-Colored Nodes
+        // Animated network of blue dots behind the hero.
+        // The dots and their lines stay out of a "keep-out" box drawn around the hero text,
+        // so nothing ever moves behind the name, subtitle or buttons.
         const canvas = document.getElementById('network-canvas');
         const ctx = canvas.getContext('2d');
-        
+        const heroContent = document.querySelector('.hero-content');
+        const textGap = window.innerWidth < 768 ? 12 : 32;  // clear space (px) kept around the text
+        let keepOut = { left: 0, top: 0, right: 0, bottom: 0 };
+
         function resizeCanvas() {
             canvas.width = canvas.offsetWidth;
             canvas.height = canvas.offsetHeight;
+            // Where the text sits, measured from the canvas's top-left corner
+            const c = canvas.getBoundingClientRect();
+            const t = heroContent.getBoundingClientRect();
+            keepOut = {
+                left: t.left - c.left - textGap,
+                top: t.top - c.top - textGap,
+                right: t.right - c.left + textGap,
+                bottom: t.bottom - c.top + textGap
+            };
+        }
+
+        function inKeepOut(x, y) {
+            return x > keepOut.left && x < keepOut.right && y > keepOut.top && y < keepOut.bottom;
+        }
+
+        // True if the straight line between two dots would pass through the text box.
+        // (Liang-Barsky line clipping: trim the line to the box; if any piece is left, it crosses.)
+        function crossesKeepOut(x1, y1, x2, y2) {
+            const dx = x2 - x1, dy = y2 - y1;
+            const p = [-dx, dx, -dy, dy];
+            const q = [x1 - keepOut.left, keepOut.right - x1, y1 - keepOut.top, keepOut.bottom - y1];
+            let t0 = 0, t1 = 1;
+            for (let i = 0; i < 4; i++) {
+                if (p[i] === 0) {
+                    if (q[i] < 0) return false;  // parallel to this side and outside it
+                } else {
+                    const r = q[i] / p[i];
+                    if (p[i] < 0) { if (r > t1) return false; if (r > t0) t0 = r; }
+                    else { if (r < t0) return false; if (r < t1) t1 = r; }
+                }
+            }
+            return true;
+        }
+
+        // After a resize (or once web fonts load) the text box moves: re-measure it
+        // and move any dot that ended up behind the text
+        function refreshLayout() {
+            resizeCanvas();
+            nodes.forEach(node => { if (inKeepOut(node.x, node.y)) node.place(); });
+            if (reduceMotion) animate(); // redraw the still frame
         }
         resizeCanvas();
-        window.addEventListener('resize', () => {
-            resizeCanvas();
-            if (reduceMotion) animate(); // redraw the still frame after resizing
-        });
+        window.addEventListener('resize', refreshLayout);
+        if (document.fonts) document.fonts.ready.then(refreshLayout);
 
         const nodes = [];
-        // Fewer dots on phones: every pair of dots is compared each frame, so 100 dots = ~5,000 checks
-        const nodeCount = window.innerWidth < 768 ? 45 : 100;
+        // About one dot per 5,000 px², counted only in the space outside the text box,
+        // and capped at 100: every pair of dots is compared each frame
+        const freeArea = canvas.width * canvas.height -
+            Math.max(0, Math.min(keepOut.right, canvas.width) - Math.max(keepOut.left, 0)) *
+            Math.max(0, Math.min(keepOut.bottom, canvas.height) - Math.max(keepOut.top, 0));
+        const nodeCount = Math.min(100, Math.round(freeArea / 5000));
         const connectionDistance = 120;
         
         // Blue shades only, to match the rest of the site.
@@ -1134,23 +1241,42 @@
         
         class Node {
             constructor() {
-                this.x = Math.random() * canvas.width;
-                this.y = Math.random() * canvas.height;
+                this.place();
                 this.vx = (Math.random() - 0.5) * 0.6;
                 this.vy = (Math.random() - 0.5) * 0.6;
                 this.radius = Math.random() * 2 + 1.5;
                 this.color = aiColors[Math.floor(Math.random() * aiColors.length)];
             }
-            
+
+            // Pick a random starting spot outside the text box
+            place() {
+                for (let tries = 0; tries < 100; tries++) {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    if (!inKeepOut(this.x, this.y)) return;
+                }
+                this.y = 0; // no room found (very small screen): park it on the top edge
+            }
+
             update() {
+                const prevX = this.x, prevY = this.y;
                 this.x += this.vx;
                 this.y += this.vy;
-                
+
                 if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
                 if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
-                
+
                 this.x = Math.max(0, Math.min(canvas.width, this.x));
                 this.y = Math.max(0, Math.min(canvas.height, this.y));
+
+                // Bounce off the text box like a wall: step back and reverse
+                // the direction that carried the dot into it
+                if (inKeepOut(this.x, this.y)) {
+                    if (prevX <= keepOut.left || prevX >= keepOut.right) this.vx *= -1;
+                    else this.vy *= -1;
+                    this.x = prevX;
+                    this.y = prevY;
+                }
             }
             
             draw() {
@@ -1179,7 +1305,9 @@
                     const dy = nodes[i].y - nodes[j].y;
                     const distance = Math.sqrt(dx * dx + dy * dy);
                     
-                    if (distance < connectionDistance) {
+                    // Skip lines that would cut across the text
+                    if (distance < connectionDistance &&
+                        !crossesKeepOut(nodes[i].x, nodes[i].y, nodes[j].x, nodes[j].y)) {
                         const opacity = (1 - distance / connectionDistance) * 0.35;
                         ctx.beginPath();
                         ctx.moveTo(nodes[i].x, nodes[i].y);
@@ -1215,102 +1343,44 @@
 
         animate();
 
-        // Leaflet.js map of the Americas with Austin marked
+        // Decorative map of the Americas: no labels, no pop-up, no zoom buttons.
+        // It is a still picture, so all dragging and zooming is switched off.
         function initWorldMap() {
-            // Austin, Texas coordinates
             const austinCoords = [30.2672, -97.7431];
             // South-west and north-east corners: southern Chile to northern Canada
             const americas = [[-56, -128], [62, -34]];
 
             const map = L.map('location-map', {
                 zoomSnap: 0.25,          // allow in-between zoom levels so the Americas fill the frame
-                scrollWheelZoom: false,  // don't hijack page scrolling
-                zoomControl: true,
-                attributionControl: true,
-                maxBounds: [[-70, -175], [80, -5]],  // can't pan away from the Americas
-                maxBoundsViscosity: 1.0
+                zoomControl: false,
+                attributionControl: true,  // the map credit must stay visible (license terms)
+                dragging: false,
+                touchZoom: false,
+                doubleClickZoom: false,
+                scrollWheelZoom: false,
+                boxZoom: false,
+                keyboard: false
             });
             map.fitBounds(americas);
-            map.setMinZoom(map.getZoom());  // can zoom in, but not out to the whole world
+            // Keep the Americas framed if the window is resized
+            window.addEventListener('resize', () => map.fitBounds(americas));
 
-            // Standard OpenStreetMap tiles (no API key needed); CSS turns them light gray
-            L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-                maxZoom: 18,
+            // Esri "Light Gray Base": a clean basemap with no city or country names
+            // (no API key needed). CSS tints it to the site's blue.
+            L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+                attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ',
+                maxZoom: 16,
                 noWrap: true
             }).addTo(map);
-            
-            // Create custom icon
-            const customIcon = L.divIcon({
-                className: 'custom-marker',
-                html: `
-                    <div style="position: relative;">
-                        <div style="
-                            position: absolute;
-                            top: -30px;
-                            left: -15px;
-                            width: 30px;
-                            height: 30px;
-                            background: #4169E1;
-                            border-radius: 50%;
-                            border: 3px solid white;
-                            box-shadow: 0 4px 12px rgba(65, 105, 225, 0.4);
-                            animation: pulse 2s infinite;
-                        "></div>
-                        <div style="
-                            position: absolute;
-                            top: -20px;
-                            left: -5px;
-                            width: 10px;
-                            height: 10px;
-                            background: white;
-                            border-radius: 50%;
-                        "></div>
-                    </div>
-                    <style>
-                        @keyframes pulse {
-                            0%, 100% { transform: scale(1); opacity: 1; }
-                            50% { transform: scale(1.2); opacity: 0.8; }
-                        }
-                    </style>
-                `,
-                iconSize: [30, 30],
-                iconAnchor: [15, 30]
+
+            // A blue dot with soft rings rippling out from Austin (styles: .map-pin in the CSS)
+            const pin = L.divIcon({
+                className: 'map-pin',
+                html: '<span class="ring"></span><span class="ring delay"></span><span class="dot"></span>',
+                iconSize: [18, 18],
+                iconAnchor: [9, 9]
             });
-            
-            // Add marker for Austin
-            const marker = L.marker(austinCoords, { icon: customIcon }).addTo(map);
-            
-            // Add popup with custom styling
-            marker.bindPopup(`
-                <div style="
-                    font-family: 'Work Sans', sans-serif;
-                    text-align: center;
-                    padding: 8px;
-                ">
-                    <strong style="
-                        color: #4169E1;
-                        font-size: 16px;
-                        display: block;
-                        margin-bottom: 4px;
-                    ">Austin, Texas</strong>
-                    <span style="
-                        color: #6B7280;
-                        font-size: 13px;
-                    ">Open to connecting</span>
-                </div>
-            `, {
-                className: 'custom-popup'
-            }).openPopup();
-            
-            // Add pulsing circle around Austin
-            L.circle(austinCoords, {
-                color: '#4169E1',
-                fillColor: '#4169E1',
-                fillOpacity: 0.15,
-                radius: 300000,
-                weight: 2
-            }).addTo(map);
+            L.marker(austinCoords, { icon: pin, interactive: false, keyboard: false }).addTo(map);
         }
 
         // Load Leaflet.js and initialize map
