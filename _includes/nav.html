@@ -97,7 +97,7 @@
         <li><a href="index.html#skills">What I Do</a></li>
         <li><a href="index.html#about">About</a></li>
         <li><a href="index.html#portfolio">Portfolio</a></li>
-        <li><a href="books.html" class="active" aria-current="page">Bookshelf</a></li>
+        <li><a href="books.html">Bookshelf</a></li>
         <li><a href="index.html#contact">Contact</a></li>
     </ul>
     <div class="social-icons">
@@ -132,4 +132,10 @@
   // Quarto places this file inside the page's main content (below the title banner).
   // Move the header to the very top of the page; this runs before the page is drawn, so nothing jumps.
   document.body.prepend(document.querySelector('.site-nav'));
+  // Underline the link for the page you're on (Bookshelf on books.html; none on the Privacy page)
+  var page = location.pathname.split('/').pop() || 'index.html';
+  if (!page.endsWith('.html')) page += '.html';  // GitHub Pages also serves /books without ".html"
+  document.querySelectorAll('.site-nav .nav-center a').forEach(function (a) {
+    if (a.getAttribute('href') === page) { a.classList.add('active'); a.setAttribute('aria-current', 'page'); }
+  });
 </script>

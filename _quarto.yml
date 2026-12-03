@@ -16,7 +16,7 @@ website:
   open-graph: true
 
   page-footer:
-    center: "© Abdul Zarbi · Austin, Texas"
+    center: "© Abdul Zarbi · Austin, Texas · [Privacy](privacy.qmd)"
 
 format:
   html:

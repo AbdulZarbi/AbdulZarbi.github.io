@@ -8,6 +8,7 @@ Personal portfolio site of Abdul Zarbi, Senior Data Analyst (Austin, Texas). Liv
 |---|---|
 | `index.html` | The homepage: hand-written HTML with its own styles and scripts. Quarto copies it as is. |
 | `books.qmd` + `books.yml` | The Bookshelf page. Quarto builds the book cards from `books.yml`. |
+| `privacy.qmd` | The Privacy page (linked in every footer). Update its list of outside services if the site starts loading a new one. |
 | `styles.css` | Styles for Quarto pages (Bookshelf), matched to the homepage colors and fonts. |
 | `_quarto.yml` | Site settings: footer, which files get published, which files are added to every page. |
 | `_includes/nav.html` | Header for Quarto pages (Bookshelf): same layout and icons as the homepage nav, with an "English Quran" link (The Clear Quran on quran.com) at the top-left. If you change the nav in `index.html`, change this file too. |
