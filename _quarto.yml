@@ -15,31 +15,6 @@ website:
   favicon: images/favicon.png
   open-graph: true
 
-  navbar:
-    title: "Abdul Zarbi"
-    href: index.html
-    left:
-      - text: "Home"
-        href: index.html
-      - text: "Portfolio"
-        href: index.html#portfolio
-      - text: "Bookshelf"
-        href: books.qmd
-      - text: "Contact"
-        href: index.html#contact
-    right:
-      - icon: github
-        href: https://github.com/AbdulZarbi
-        aria-label: GitHub
-      - icon: linkedin
-        href: https://www.linkedin.com/in/abdulzarbi
-        aria-label: LinkedIn
-      - icon: medium
-        href: https://medium.com/@abdulwasayzarbi
-        aria-label: Medium
-      - text: "Tableau Public"
-        href: https://public.tableau.com/app/profile/abdul.zarbi/vizzes
-
   page-footer:
     center: "© Abdul Zarbi · Austin, Texas"
 
@@ -49,4 +24,6 @@ format:
     css: styles.css
     # Same cookie banner + consent-gated Google Analytics as the homepage
     include-in-header: _includes/analytics.html
+    # Same header as the homepage (replaces Quarto's built-in navbar)
+    include-before-body: _includes/nav.html
     link-external-newwindow: true

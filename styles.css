@@ -16,22 +16,98 @@ body {
   color: var(--text-dark);
 }
 
-h1, h2, h3, .navbar-brand, .navbar-title {
+h1, h2, h3 {
   font-family: 'Libre Baskerville', serif;
 }
 
 a { color: var(--primary-blue); }
 a:hover { color: var(--deep-navy); }
 
-/* Navbar: white bar with blue name, like the homepage */
-.navbar {
-  background-color: rgba(254, 254, 254, 0.97) !important;
+/* Header (_includes/nav.html): same sizes as the homepage nav in index.html.
+   "sticky" instead of the homepage's "fixed" so it never covers the page title. */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  padding: 1.5rem 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(254, 254, 254, 0.95);
+  backdrop-filter: blur(10px);
   border-bottom: 1px solid rgba(65, 105, 225, 0.1);
 }
-.navbar .navbar-title { color: var(--primary-blue) !important; font-weight: 700; }
-.navbar .nav-link { color: var(--text-dark) !important; font-weight: 500; }
-.navbar .nav-link:hover,
-.navbar .nav-link.active { color: var(--primary-blue) !important; }
+.site-nav .logo {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.site-nav .logo a { color: var(--primary-blue); text-decoration: none; }
+.site-nav .logo a:hover { color: var(--deep-navy); }
+.site-nav .nav-center {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+  margin: 0;      /* Bootstrap adds margin and padding to every list */
+  padding: 0;
+}
+.site-nav .nav-center a {
+  color: var(--text-dark);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  white-space: nowrap;
+  position: relative;
+  transition: color 0.3s ease;
+}
+.site-nav .nav-center a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--primary-blue);
+  transition: width 0.3s ease;
+}
+.site-nav .nav-center a:hover,
+.site-nav .nav-center a.active { color: var(--primary-blue); }
+.site-nav .nav-center a.active::after { width: 100%; }
+.site-nav .social-icons { display: flex; gap: 1.2rem; align-items: center; }
+.site-nav .social-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--light-gray);
+  border-radius: 50%;
+  color: var(--text-dark);
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+.site-nav .social-icon:hover {
+  background: var(--primary-blue);
+  color: white;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(65, 105, 225, 0.3);
+}
+@media (max-width: 1180px) {
+  .site-nav .nav-center { gap: 1.3rem; }
+  .site-nav .social-icons { gap: 0.5rem; }
+  .site-nav .social-icon { width: 34px; height: 34px; }
+}
+/* Small screens: stack logo, links and icons, like the homepage */
+@media (max-width: 960px) {
+  .site-nav {
+    position: relative;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 0.9rem 4%;
+  }
+  .site-nav .nav-center { flex-wrap: wrap; justify-content: center; }
+}
 
 /* Title banner */
 .quarto-title-banner {
