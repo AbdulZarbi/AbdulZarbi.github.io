@@ -258,6 +258,20 @@
             text-decoration: none;
         }
 
+        /* Keeps a phrase on one line, e.g. so "public-sector" never breaks at the hyphen */
+        .nowrap {
+            white-space: nowrap;
+        }
+
+        .logo img {
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .logo a:hover img {
+            transform: scale(1.06);
+        }
+
         /* Section Base */
         section {
             padding: 4rem 5%;
@@ -812,7 +826,8 @@
 <body>
     <!-- Top Navigation -->
     <nav>
-        <div class="logo"><a href="#home">Abdul Zarbi</a></div>
+        <!-- Logo: dot map of the US with Austin highlighted (your name is already the big heading below) -->
+        <div class="logo"><a href="#home" aria-label="Abdul Zarbi, back to top"><img src="images/logo-us-dots.svg" alt="" width="76" height="42"></a></div>
         <ul class="nav-center">
             <li><a href="#skills" class="nav-link">What I Do</a></li>
             <li><a href="#about" class="nav-link">About</a></li>
@@ -876,7 +891,7 @@
             <h1>Abdul Zarbi</h1>
             <div class="hero-subtitle">Senior Data Analyst · Healthcare &amp; Public Sector</div>
             <p class="hero-description">
-                I build dashboards and run statistical analysis on Texas health and public-sector data.
+                I build dashboards and run statistical analysis on Texas health and <span class="nowrap">public-sector data</span>.
             </p>
             <p class="hero-tools">Tableau · Power BI · SQL · SAS · R</p>
             <a href="#portfolio" class="cta-button">View My Work</a>
