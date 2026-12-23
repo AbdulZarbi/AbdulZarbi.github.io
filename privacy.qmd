@@ -37,7 +37,7 @@ The site is hosted on GitHub Pages. GitHub may log visitors' IP addresses for se
 
 ## Links to other sites
 
-Links to GitHub, LinkedIn, Tableau Public, Medium and quran.com take you to those sites, which have their own privacy policies.
+Links to GitHub, LinkedIn, Tableau Public, Medium, Substack and quran.com take you to those sites, which have their own privacy policies.
 
 ## Email
 
