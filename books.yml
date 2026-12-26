@@ -16,3 +16,11 @@
   date: "2026-11-25"
   categories: ["Currently reading", "Tableau", "Data visualization"]
   description: "O'Reilly, 2021. Practical ways to build Tableau dashboards around business questions. I'll add my notes when I finish it."
+
+- title: "#MakeoverMonday"
+  author: "Andy Kriebel, Eva Murray"
+  image: "https://covers.openlibrary.org/b/isbn/9781119510772-L.jpg"
+  date: "2025-09-07"
+  categories: ["Finished", "Tableau", "Data visualization"]
+  description: "Wiley, 2018. How to improve charts, one at a time. What stood out to me most was how skilled data analysts keep visualizations simple and clear, pay attention to details, and understand the data before designing. Most importantly, they choose the right chart type for their audience."
+  path: https://www.linkedin.com/posts/abdulzarbi_makeovermonday-makeovermonday-datavisualization-ugcPost-7370323728632778752-AQjJ/
