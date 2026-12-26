@@ -25,7 +25,7 @@
   description: "Wiley, 2018. How to improve charts, one at a time. What stood out to me most was how skilled data analysts keep visualizations simple and clear, pay attention to details, and understand the data before designing. Most importantly, they choose the right chart type for their audience."
   path: https://www.linkedin.com/posts/abdulzarbi_makeovermonday-makeovermonday-datavisualization-ugcPost-7370323728632778752-AQjJ/
 
-# The next three have no date yet. Books without a date show FIRST on the page, in this order.
+# The books below have no date yet. Books without a date show FIRST on the page, in this order.
 # Add a line like   date: "2025-06-15"   if you remember when you finished one.
 - title: "Storytelling with Data"
   author: "Cole Nussbaumer Knaflic"
@@ -44,3 +44,27 @@
   image: "https://covers.openlibrary.org/b/id/14831766-L.jpg"   # clean scan of the Penguin cover (the ISBN link shows a worn copy)
   categories: ["Finished", "Power and strategy"]
   description: "Penguin Books, 2000 (first published 1998). Greene's forty-eight rules about power, drawn from history and thinkers such as Machiavelli and Sun Tzu."
+
+- title: "Muhammad: Son of Abraham, Brother of Moses, Successor of Jesus"
+  author: "Ekram Haque"
+  image: "images/books/muhammad-son-of-abraham.jpg"   # saved in this repo: Open Library has no cover for it
+  categories: ["Finished", "Islam", "Biography"]
+  description: "Independently published, 2019. A biography of the Prophet Muhammad (peace be upon him) that places him in the line of prophets, including Abraham, Moses, and Jesus."
+
+- title: "Hearts That Think, See, and Remember"
+  author: "Ekram Haque"
+  image: "images/books/hearts-that-think.jpg"   # saved in this repo: Open Library has no cover for it
+  categories: ["Finished", "Islam", "Spirituality"]
+  description: "One Humanity Under God, 2022. What the Quran says about the spiritual heart, and how the heart can think, see, and remember."
+
+- title: "Understanding Psychology"
+  author: "Robert S. Feldman"
+  image: "images/books/understanding-psychology-11e.jpg"   # saved in this repo: Open Library has no clean 11th edition cover
+  categories: ["Finished", "Psychology"]
+  description: "McGraw-Hill, 2013 (11th edition). An introductory psychology textbook, from the brain and memory to personality and social behavior."
+
+- title: "Mirrors in the Brain"
+  author: "Giacomo Rizzolatti, Corrado Sinigaglia"
+  image: "https://covers.openlibrary.org/b/isbn/9780199217984-L.jpg"
+  categories: ["Finished", "Psychology", "Neuroscience"]
+  description: "Oxford University Press, 2008. About mirror neurons: brain cells that respond both when we do something and when we watch someone else do it. The authors argue that these cells help us understand other people's actions and emotions."
