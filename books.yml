@@ -25,46 +25,53 @@
   description: "Wiley, 2018. How to improve charts, one at a time. What stood out to me most was how skilled data analysts keep visualizations simple and clear, pay attention to details, and understand the data before designing. Most importantly, they choose the right chart type for their audience."
   path: https://www.linkedin.com/posts/abdulzarbi_makeovermonday-makeovermonday-datavisualization-ugcPost-7370323728632778752-AQjJ/
 
-# The books below have no date yet. Books without a date show FIRST on the page, in this order.
-# Add a line like   date: "2025-06-15"   if you remember when you finished one.
+# Read in 2026. The dates below are rough: they only set the order on the page and are not shown.
+# The notes come from my Substack post: https://abdulzarbi.substack.com/p/what-i-learned-from-eight-books-in
 - title: "Storytelling with Data"
   author: "Cole Nussbaumer Knaflic"
   image: "https://covers.openlibrary.org/b/isbn/9781119002253-L.jpg"
+  date: "2026-10-15"
   categories: ["Finished", "Data visualization"]
-  description: "Wiley, 2015. The basics of data visualization for business readers: how to explain data clearly, using real examples."
+  description: "Wiley, 2015. Know your audience, choose the right visual, remove clutter and keep it simple. Data can't explain itself. Telling the story is a skill we need to learn."
 
 - title: "Think Faster, Talk Smarter"
   author: "Matt Abrahams"
   image: "https://covers.openlibrary.org/b/isbn/9781668010303-L.jpg"
+  date: "2026-09-15"
   categories: ["Finished", "Communication"]
-  description: "Simon & Schuster, 2023. A guide to speaking well when you have no time to prepare."
+  description: "Simon & Schuster, 2023. Think before you speak, breathe deeply to feel less stressed, and stay concise and focused. Pausing before and while speaking gives weight to your words."
 
 - title: "The 48 Laws of Power"
   author: "Robert Greene"
   image: "https://covers.openlibrary.org/b/id/14831766-L.jpg"   # clean scan of the Penguin cover (the ISBN link shows a worn copy)
+  date: "2026-07-15"
   categories: ["Finished", "Power and strategy"]
-  description: "Penguin Books, 2000 (first published 1998). Greene's forty-eight rules about power, drawn from history and thinkers such as Machiavelli and Sun Tzu."
+  description: "Penguin Books, 2000 (first published 1998). Some laws are harsh, and I don't agree with all of them. But the book helped me understand how people think about power, and it made me value listening and empathy more."
 
 - title: "Muhammad: Son of Abraham, Brother of Moses, Successor of Jesus"
   author: "Ekram Haque"
   image: "images/books/muhammad-son-of-abraham.jpg"   # saved in this repo: Open Library has no cover for it
+  date: "2026-06-15"
   categories: ["Finished", "Islam", "Biography"]
-  description: "Independently published, 2019. A biography of the Prophet Muhammad (peace be upon him) that places him in the line of prophets, including Abraham, Moses, and Jesus."
+  description: "Independently published, 2019. The author highlights how the three Abrahamic religions (Judaism, Christianity and Islam) are connected, and how the message of revelation was sent as guidance for all humanity. You read about the wisdom and prophethood of Muhammad (peace be upon him) and understand why Allah (God) sent him as a mercy to all mankind."
 
 - title: "Hearts That Think, See, and Remember"
   author: "Ekram Haque"
   image: "images/books/hearts-that-think.jpg"   # saved in this repo: Open Library has no cover for it
+  date: "2026-04-15"
   categories: ["Finished", "Islam", "Spirituality"]
-  description: "One Humanity Under God, 2022. What the Quran says about the spiritual heart, and how the heart can think, see, and remember."
+  description: "One Humanity Under God, 2022. An eye-opening book about the role of the spiritual heart in our daily lives, from a Quranic perspective. It explains how spiritual diseases of the heart affect our lives, how to purify our hearts for the sake of Allah (God), and how to be good to other people."
 
 - title: "Understanding Psychology"
   author: "Robert S. Feldman"
   image: "images/books/understanding-psychology-11e.jpg"   # saved in this repo: Open Library has no clean 11th edition cover
+  date: "2026-03-15"
   categories: ["Finished", "Psychology"]
-  description: "McGraw-Hill, 2013 (11th edition). An introductory psychology textbook, from the brain and memory to personality and social behavior."
+  description: "McGraw-Hill, 2013 (11th edition). I learned the history of psychology, how our mind and body work, and how our brain, neurons and thinking work from a psychological perspective."
 
 - title: "Mirrors in the Brain"
   author: "Giacomo Rizzolatti, Corrado Sinigaglia"
   image: "https://covers.openlibrary.org/b/isbn/9780199217984-L.jpg"
+  date: "2026-01-15"
   categories: ["Finished", "Psychology", "Neuroscience"]
-  description: "Oxford University Press, 2008. About mirror neurons: brain cells that respond both when we do something and when we watch someone else do it. The authors argue that these cells help us understand other people's actions and emotions."
+  description: "Oxford University Press, 2008. The hardest one to digest. It covers brain cells that respond both when we do something and when we watch someone else do it. The authors argue these cells help us understand other people's actions and emotions."
