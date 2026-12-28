@@ -74,16 +74,8 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
-<!-- Cookiebot consent banner -->
-<script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="23f3dd84-ce94-4226-9269-21499741115a" type="text/javascript" async=""></script>
-<!-- Google Analytics: type="text/plain" keeps these switched off until the visitor accepts "statistics" cookies -->
-<script type="text/plain" data-cookieconsent="statistics" async="" src="https://www.googletagmanager.com/gtag/js?id=G-R3GPYRD854"></script>
-<script type="text/plain" data-cookieconsent="statistics">
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-R3GPYRD854');
-</script>
+<!-- Cookie banner + Google Analytics (runs only after the visitor clicks Allow) -->
+<script src="./consent.js" defer=""></script>
 
 
 <link rel="stylesheet" href="styles.css">
@@ -273,19 +265,21 @@ ul.task-list li input[type="checkbox"] {
 <p>This is my personal website. There are no accounts or forms, and I don’t sell anything. This page explains the small amount of data the site handles.</p>
 <section id="analytics-only-if-you-agree" class="level2">
 <h2 class="anchored" data-anchor-id="analytics-only-if-you-agree">Analytics, only if you agree</h2>
-<p>The site uses Google Analytics to count visits and see which pages people read. It runs <strong>only if you accept “statistics” cookies</strong> in the cookie banner. If you decline, it doesn’t load.</p>
+<p>The site uses Google Analytics to count visits and see which pages people read. It runs <strong>only if you choose “Allow”</strong> in the cookie banner. If you choose “No thanks,” it doesn’t load.</p>
 <p>When it runs, Google Analytics sets cookies and sends Google details such as the pages you view, your browser and device type, and your approximate location. I see only totals, such as visits per page. I don’t see who you are. Google’s own use of this data is covered by the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
 </section>
 <section id="the-cookie-banner" class="level2">
 <h2 class="anchored" data-anchor-id="the-cookie-banner">The cookie banner</h2>
-<p>The cookie banner comes from Cookiebot. It stores a cookie with your choice so it doesn’t ask you again.</p>
-<p><a href="#" onclick="Cookiebot.renew(); return false;">Change or withdraw your cookie choice</a></p>
+<p>The cookie banner is part of this site, not an outside service. It saves your choice in your browser for up to one year, then asks again.</p>
+<button type="button" id="change-cookie-choice" class="btn btn-outline-primary">
+Change your cookie choice
+</button>
+<p>If you change from “Allow” to “No thanks,” the site turns off Google Analytics and deletes the Google Analytics cookies from your browser. This doesn’t delete data already sent to Google.</p>
 </section>
 <section id="other-services-the-pages-load" class="level2">
 <h2 class="anchored" data-anchor-id="other-services-the-pages-load">Other services the pages load</h2>
 <p>To show the pages, your browser also loads files from these services:</p>
 <ul>
-<li><strong>Cookiebot:</strong> the cookie banner</li>
 <li><strong>Google Fonts:</strong> the site’s fonts</li>
 <li><strong>unpkg.com:</strong> the library that draws the map on the home page</li>
 <li><strong>Esri:</strong> the map image tiles</li>
