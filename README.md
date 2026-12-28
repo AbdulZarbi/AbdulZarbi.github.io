@@ -12,7 +12,8 @@ Personal portfolio site of Abdul Zarbi, Senior Data Analyst (Austin, Texas). Liv
 | `styles.css` | Styles for Quarto pages (Bookshelf), matched to the homepage colors and fonts. |
 | `_quarto.yml` | Site settings: footer, which files get published, which files are added to every page. |
 | `_includes/nav.html` | Header for Quarto pages (Bookshelf): same layout and icons as the homepage nav, with an "English Quran" link (The Clear Quran on quran.com) at the top-left. If you change the nav in `index.html`, change this file too. |
-| `_includes/analytics.html` | Cookie banner + Google Analytics for Quarto pages (only runs after consent). |
+| `consent.js` | Cookie banner + Google Analytics for every page (only runs after consent). |
+| `_includes/analytics.html` | Loads `consent.js` on the Quarto pages. |
 | `images/` | Profile photo, favicon, nav logo (`logo-us-dots.svg`), card photos. |
 | `.github/workflows/publish.yml` | On every push to `main`, GitHub Actions runs `quarto render` and publishes to the `gh-pages` branch, which serves the site. Only Quarto is installed: the site has no R code. |
 | `AbdulZarbi.github.io.Rproj` | Opens the repo as an RStudio project (for the Git tab). Not part of the website. |

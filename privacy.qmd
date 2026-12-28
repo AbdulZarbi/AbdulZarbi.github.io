@@ -9,21 +9,22 @@ This is my personal website. There are no accounts or forms, and I don't sell an
 
 ## Analytics, only if you agree
 
-The site uses Google Analytics to count visits and see which pages people read. It runs **only if you accept "statistics" cookies** in the cookie banner. If you decline, it doesn't load.
+The site uses Google Analytics to count visits and see which pages people read. It runs **only if you choose "Allow"** in the cookie banner. If you choose "No thanks," it doesn't load.
 
 When it runs, Google Analytics sets cookies and sends Google details such as the pages you view, your browser and device type, and your approximate location. I see only totals, such as visits per page. I don't see who you are. Google's own use of this data is covered by the [Google Privacy Policy](https://policies.google.com/privacy).
 
 ## The cookie banner
 
-The cookie banner comes from Cookiebot. It stores a cookie with your choice so it doesn't ask you again.
+The cookie banner is part of this site, not an outside service. It saves your choice in your browser for up to one year, then asks again.
 
-<a href="#" onclick="Cookiebot.renew(); return false;">Change or withdraw your cookie choice</a>
+<button type="button" id="change-cookie-choice" class="btn btn-outline-primary">Change your cookie choice</button>
+
+If you change from "Allow" to "No thanks," the site turns off Google Analytics and deletes the Google Analytics cookies from your browser. This doesn't delete data already sent to Google.
 
 ## Other services the pages load
 
 To show the pages, your browser also loads files from these services:
 
-- **Cookiebot:** the cookie banner
 - **Google Fonts:** the site's fonts
 - **unpkg.com:** the library that draws the map on the home page
 - **Esri:** the map image tiles

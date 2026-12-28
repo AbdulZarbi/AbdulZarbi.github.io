@@ -6,6 +6,7 @@ project:
   resources:
     - index.html
     - CNAME
+    - consent.js
     - images/**   # ** = every file, including subfolders (projects/, expertise/)
 
 website:
@@ -22,7 +23,7 @@ format:
   html:
     theme: cosmo
     css: styles.css
-    # Same cookie banner + consent-gated Google Analytics as the homepage
+    # Same cookie banner + Google Analytics as the homepage (consent.js)
     include-in-header: _includes/analytics.html
     # Same header as the homepage (replaces Quarto's built-in navbar)
     include-before-body: _includes/nav.html
